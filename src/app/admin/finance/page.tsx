@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { AdminShell, Table, Tabs, Td } from "@/components/AdminShell";
 import { Alert, Button, Card, Input, Pill } from "@/components/ui";
-import { PAYMENT_METHODS, PAYMENT_STATUS, dateTime, fcfa } from "@/lib/labels";
+import { ORDER_STATUS, PAYMENT_METHODS, PAYMENT_STATUS, dateTime, fcfa, type OrderStatus } from "@/lib/labels";
 import { errMsg, supabase } from "@/lib/supabase";
 import type { Order, Payment } from "@/lib/types";
 
@@ -55,7 +55,7 @@ export default function Finance() {
           {tab !== "a_cloturer" ? (
             <>
               <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-                {Object.entries(PAYMENT_STATUS).map(([k, v]) => (
+                {Object.entries(PAYMENT_STATUS).filter(([k]) => tab === "historique" || k !== "valide").map(([k, v]) => (
                   <Card key={k}><p className="text-xs text-neutral-500">{v.label}</p><p className="text-xl font-bold">{fcfa(totals[k] ?? 0)}</p></Card>
                 ))}
               </div>
@@ -89,7 +89,7 @@ export default function Finance() {
                 <tr key={o.id}>
                   <Td><Link className="text-brand underline" href={`/admin/commandes/${o.id}`}>{o.ref}</Link></Td>
                   <Td>{o.vendeurs?.business_name}</Td>
-                  <Td>{o.status}</Td>
+                  <Td>{ORDER_STATUS[o.status as OrderStatus]?.label ?? o.status}</Td>
                   <Td>{fcfa(o.amount_to_collect)}</Td>
                   <Td>{fcfa(o.livreur_amount)} / {fcfa(o.platform_amount)}</Td>
                   <Td><Button className="min-h-0 py-1.5 text-sm" onClick={() => close(o.id)}>Clôturer</Button></Td>
