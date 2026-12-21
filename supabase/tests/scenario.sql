@@ -27,7 +27,7 @@ select ref, status, delivery_fee, livreur_amount, platform_amount from orders wh
 select pickup_code as pc, client_token as tok from vendeur_order_secrets(:'oid') \gset
 -- un livreur ne peut pas lire les secrets
 set request.jwt.uid = '00000000-0000-0000-0000-00000000000b';
-select count(*) as secrets_visibles_livreur from order_secrets;
+do $$ begin perform count(*) from order_secrets; raise exception 'secrets lisibles'; exception when insufficient_privilege then null; end $$;
 select count(*) as secrets_via_fonction from vendeur_order_secrets(:'oid');
 
 -- client (anon) confirme
@@ -35,7 +35,7 @@ reset request.jwt.uid; set role anon;
 select ref, status, business_name, delivery_code from client_get_order(:'tok');
 select client_confirm(:'tok', 'Riviera Palmeraie, rue X', 'pharmacie', 5.36, -3.96, '14h-16h', 'appeler avant');
 do $$ begin perform client_get_order('court'); end $$;
-select count(*) as lignes_anon_orders from orders;
+do $$ begin perform count(*) from orders; raise exception 'orders lisibles par anon'; exception when insufficient_privilege then null; end $$;
 
 -- dispatch affecte
 set role authenticated; set request.jwt.uid = '00000000-0000-0000-0000-00000000000a';

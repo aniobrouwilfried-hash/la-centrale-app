@@ -19,6 +19,7 @@ Technique : Next.js 16 (React, TypeScript, Tailwind) + Supabase (PostgreSQL, aut
 2. Dans **SQL Editor**, exécuter dans l'ordre le contenu de :
    - `supabase/migrations/0001_init.sql`
    - `supabase/migrations/0002_forum_formation.sql`
+   - `supabase/migrations/0003_droits_api.sql`
 3. Dans **Authentication → Sign In / Providers → Email** : désactiver **Confirm email** (les comptes utilisent le numéro de téléphone, aucun e-mail n'est envoyé).
 4. Dans **Project Settings → API** : copier l'**URL du projet** et la clé **anon public**.
 
