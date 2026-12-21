@@ -1,0 +1,88 @@
+export type OrderStatus =
+  | "en_attente_client" | "confirmee" | "affectee" | "acceptee" | "collectee"
+  | "livree" | "echec" | "retournee" | "annulee" | "cloturee";
+
+export const ORDER_STATUS: Record<OrderStatus, { label: string; tone: Tone }> = {
+  en_attente_client: { label: "En attente du client", tone: "warn" },
+  confirmee: { label: "Confirmée", tone: "info" },
+  affectee: { label: "Proposée au livreur", tone: "info" },
+  acceptee: { label: "Acceptée", tone: "info" },
+  collectee: { label: "En livraison", tone: "brand" },
+  livree: { label: "Livrée", tone: "good" },
+  echec: { label: "Échec, à replanifier", tone: "bad" },
+  retournee: { label: "Retournée au vendeur", tone: "neutral" },
+  annulee: { label: "Annulée", tone: "neutral" },
+  cloturee: { label: "Clôturée", tone: "good" },
+};
+
+export type LivreurStatus = "en_attente" | "complement" | "verifie" | "suspendu" | "refuse";
+export const LIVREUR_STATUS: Record<LivreurStatus, { label: string; tone: Tone }> = {
+  en_attente: { label: "Vérification en cours", tone: "warn" },
+  complement: { label: "Complément demandé", tone: "warn" },
+  verifie: { label: "Vérifié", tone: "good" },
+  suspendu: { label: "Suspendu", tone: "bad" },
+  refuse: { label: "Refusé", tone: "bad" },
+};
+
+export const PAYMENT_METHODS: Record<string, string> = {
+  especes: "Espèces",
+  wave: "Wave",
+  orange_money: "Orange Money",
+  mtn_momo: "MTN MoMo",
+  moov_money: "Moov Money",
+  autre: "Autre",
+};
+
+export const PAYMENT_STATUS: Record<string, { label: string; tone: Tone }> = {
+  declare: { label: "Encaissé, à reverser", tone: "warn" },
+  reverse: { label: "Reversé, à vérifier", tone: "info" },
+  ecart: { label: "Écart", tone: "bad" },
+  valide: { label: "Validé", tone: "good" },
+};
+
+export const FAIL_REASONS = [
+  "Client absent",
+  "Client injoignable",
+  "Adresse erronée",
+  "Colis refusé par le client",
+  "Paiement non disponible",
+  "Panne ou incident livreur",
+];
+
+export const EVENT_LABELS: Record<string, string> = {
+  creee: "Commande créée",
+  confirmee_client: "Confirmée par le client",
+  modifiee_client: "Modifiée par le client",
+  affectee: "Proposée au livreur",
+  acceptee: "Acceptée par le livreur",
+  refusee: "Refusée par le livreur",
+  collectee: "Colis collecté",
+  nouvelle_presentation: "Nouvelle présentation",
+  livree: "Livrée",
+  echec: "Échec de livraison",
+  retournee: "Retourné au vendeur",
+  annulee: "Annulée",
+  encaissement_declare: "Encaissement déclaré",
+  reversement_declare: "Reversement déclaré",
+  paiement_valide: "Paiement validé",
+  paiement_ecart: "Écart de paiement",
+  paiement_declare: "Paiement remis à vérifier",
+  paiement_reverse: "Paiement reversé",
+  cloturee: "Clôturée",
+  replanifiee: "Replanifiée",
+  ticket_ouvert: "Ticket ouvert",
+  signalement_client: "Signalement du client",
+};
+
+export type Tone = "good" | "bad" | "warn" | "info" | "brand" | "neutral";
+
+export function fcfa(n: number | null | undefined): string {
+  return `${(n ?? 0).toLocaleString("fr-FR")} FCFA`;
+}
+
+export function dateTime(s: string | null | undefined): string {
+  if (!s) return "";
+  return new Date(s).toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", timeZone: "Africa/Abidjan" });
+}
+
+export const SLOTS = ["8h – 10h", "10h – 12h", "12h – 14h", "14h – 16h", "16h – 18h", "18h – 20h"];
