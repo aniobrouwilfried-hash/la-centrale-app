@@ -6,7 +6,8 @@ let client: SupabaseClient | null = null;
 /** Client Supabase unique côté navigateur. Les règles d'accès sont appliquées par la base (RLS + fonctions). */
 export function supabase(): SupabaseClient {
   if (!client) {
-    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    // Accepte aussi l'URL de l'API REST (https://xxx.supabase.co/rest/v1/) : on ne garde que la racine du projet.
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim().replace(/\/rest\/v1\/?$/, "").replace(/\/+$/, "");
     const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
     if (!url || !key) throw new Error("Configuration Supabase manquante (NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_ANON_KEY)");
     client = createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true } });
