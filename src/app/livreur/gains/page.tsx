@@ -30,7 +30,7 @@ export default function Gains() {
       <TopBar back="/livreur" title="Mes gains" />
       <Page>
         <div className="grid grid-cols-2 gap-3">
-          <Card><p className="text-xs text-neutral-500">7 derniers jours</p><p className="text-xl font-bold">{fcfa(sum(since(7)))}</p><p className="text-xs text-neutral-500">{since(7).length} livraisons</p></Card>
+          <Card><p className="text-xs text-neutral-500">7 derniers jours</p><p className="text-xl font-bold">{fcfa(sum(since(7)))}</p><p className="text-xs text-neutral-500">{since(7).length} livraison{since(7).length > 1 ? "s" : ""}</p></Card>
           <Card><p className="text-xs text-neutral-500">Encaissé à reverser</p><p className="text-xl font-bold text-accent">{fcfa(aReverser)}</p><p className="text-xs text-neutral-500">aux commerçants</p></Card>
         </div>
         <h2 className="text-lg font-bold">Livraisons</h2>
