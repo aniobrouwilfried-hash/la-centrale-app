@@ -58,6 +58,7 @@ export const EVENT_LABELS: Record<string, string> = {
   refusee: "Refusée par le livreur",
   proposition_expiree: "Proposition expirée (pas de réponse)",
   aucun_livreur: "Aucun livreur disponible",
+  avis_client: "Avis du client",
   collectee: "Colis collecté",
   nouvelle_presentation: "Nouvelle présentation",
   livree: "Livrée",

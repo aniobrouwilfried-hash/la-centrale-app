@@ -28,17 +28,35 @@ export default function ClientPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [ok, setOk] = useState("");
+  const [rated, setRated] = useState<number | null>(null);
+  const [stars, setStars] = useState(0);
+  const [comment, setComment] = useState("");
 
   const load = useCallback(async () => {
     const { data } = await supabase().rpc("client_get_order", { p_token: token });
     const order = ((data as ClientOrder[]) ?? [])[0] ?? null;
     setO(order);
+    if (order && (order.status === "livree" || order.status === "cloturee")) {
+      const { data: r } = await supabase().rpc("client_rating", { p_token: token });
+      setRated((r as number | null) ?? null);
+    }
     if (order) {
       setF((s) => s.address || s.landmark ? s : { address: order.address, landmark: order.landmark, slot: order.slot, instructions: order.instructions });
       setPos((p) => p.lat != null ? p : { lat: order.lat, lng: order.lng });
     }
   }, [token]);
   useEffect(() => { load(); const t = setInterval(load, 30000); return () => clearInterval(t); }, [load]);
+
+  async function rate() {
+    setError(""); setOk("");
+    if (!stars) return setError("Choisissez une note de 1 à 5 étoiles.");
+    setBusy(true);
+    const { error } = await supabase().rpc("client_rate", { p_token: token, p_stars: stars, p_comment: comment });
+    setBusy(false);
+    if (error) return setError(errMsg(error));
+    setRated(stars);
+    setOk(stars <= 2 ? "Merci. Nous sommes désolés : l'équipe LA CENTRALE va examiner votre retour." : "Merci pour votre avis !");
+  }
 
   function locate() {
     setError("");
@@ -112,6 +130,27 @@ export default function ClientPage() {
             <a className="text-sm font-semibold text-brand underline" href={`/badge/${o.livreur_badge}`}>Badge {o.livreur_badge} — vérifier</a>
           </div>
           {o.livreur_phone && <LinkButton href={telLink(o.livreur_phone)} external variant="secondary" className="text-sm">Appeler</LinkButton>}
+        </Card>
+      )}
+
+      {(o.status === "livree" || o.status === "cloturee") && (
+        <Card className="space-y-3 text-center">
+          {rated ? (
+            <p className="text-sm">Votre note : <span className="text-xl text-amber-500">{"★".repeat(rated)}{"☆".repeat(5 - rated)}</span></p>
+          ) : (
+            <>
+              <p className="font-semibold">Comment s&apos;est passée la livraison ?</p>
+              <div className="flex justify-center gap-1" role="radiogroup" aria-label="Note de 1 à 5 étoiles">
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <button key={n} type="button" role="radio" aria-checked={stars === n} aria-label={`${n} étoile${n > 1 ? "s" : ""}`}
+                    className={`text-4xl ${n <= stars ? "text-amber-500" : "text-neutral-300"}`} onClick={() => setStars(n)}>★</button>
+                ))}
+              </div>
+              <Textarea rows={2} value={comment} onChange={(e) => setComment(e.target.value)} placeholder="Un commentaire ? (facultatif)" />
+              <Button className="w-full" busy={busy} onClick={rate}>Envoyer ma note</Button>
+              <p className="text-xs text-neutral-500">Votre note aide LA CENTRALE à confier les livraisons aux meilleurs livreurs.</p>
+            </>
+          )}
         </Card>
       )}
 

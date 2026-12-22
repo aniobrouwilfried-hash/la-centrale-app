@@ -2,7 +2,7 @@
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import { Alert, Button, Card, LinkButton, Page, TopBar } from "@/components/ui";
-import { MODULES } from "@/lib/formation";
+import { MODULES, MODULE_POINTS } from "@/lib/formation";
 import { errMsg, supabase } from "@/lib/supabase";
 import { useProfile } from "@/lib/session";
 
@@ -68,7 +68,7 @@ export default function ModulePage() {
         {step === "resultat" && result && (
           <>
             <Alert tone={result.passed ? "good" : "bad"}>
-              {result.score}/{m.quiz.length} — {result.passed ? "Module validé. Bravo !" : "Pas encore validé : relisez le module et réessayez."}
+              {result.score}/{m.quiz.length} — {result.passed ? `Module validé. Bravo ! Votre meilleure note compte pour votre score qualité (jusqu'à ${MODULE_POINTS[m.slug] ?? 0} pts)${result.score < m.quiz.length ? " : visez 5/5 pour tous les points." : "."}` : "Pas encore validé : relisez le module et réessayez. Ce module peut rapporter jusqu'à " + (MODULE_POINTS[m.slug] ?? 0) + " pts."}
             </Alert>
             {m.quiz.map((q, i) => (
               <Card key={q.q} className="space-y-1 text-sm">

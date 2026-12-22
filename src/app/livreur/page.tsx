@@ -8,12 +8,14 @@ import { LIVREUR_STATUS, fcfa } from "@/lib/labels";
 import { errMsg, supabase } from "@/lib/supabase";
 import { usePolling, useProfile } from "@/lib/session";
 import type { Livreur, Order } from "@/lib/types";
+import { loadScore, nextLevel, objectives, type Score } from "@/lib/score";
 
 export default function LivreurHome() {
   const { profile, loading, signOut } = useProfile(["livreur"]);
   const [me, setMe] = useState<Livreur | null>(null);
   const [missions, setMissions] = useState<Order[]>([]);
   const [doneToday, setDoneToday] = useState(0);
+  const [score, setScore] = useState<Score | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -29,6 +31,7 @@ export default function LivreurHome() {
     setMe(l as Livreur);
     setMissions((o as Order[]) ?? []);
     setDoneToday(count ?? 0);
+    setScore(await loadScore());
   }, [profile]);
 
   useEffect(() => { load(); }, [load]);
@@ -109,6 +112,25 @@ export default function LivreurHome() {
             </Link>
           ))}
         </section>
+
+        {score && (() => {
+          const next = nextLevel(score.total);
+          const goal = objectives(score)[0];
+          return (
+            <Link href="/livreur/score" className="block">
+              <Card className="space-y-1">
+                <div className="flex items-center justify-between">
+                  <p className="font-semibold">Mon score qualité</p>
+                  <p className="text-lg font-bold text-brand">{score.total}<span className="text-sm text-neutral-400">/100</span> · {score.level}</p>
+                </div>
+                <div className="h-2 rounded-full bg-neutral-100"><div className="h-2 rounded-full bg-brand" style={{ width: `${score.total}%` }} /></div>
+                <p className="text-xs text-neutral-600">
+                  {next ? `${next.min - score.total} pts pour ${next.name}. ` : ""}{goal ? `Prochain objectif : ${goal.title} (${goal.gain}).` : ""} Plus votre score est haut, plus vous recevez de missions.
+                </p>
+              </Card>
+            </Link>
+          );
+        })()}
 
         <div className="grid grid-cols-2 gap-2">
           <LinkButton href="/livreur/badge" variant="secondary" className="text-sm">Mon badge</LinkButton>

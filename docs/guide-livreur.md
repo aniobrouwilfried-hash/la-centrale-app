@@ -12,3 +12,20 @@
 10. **Formation et forum** : validez les 5 modules ; échangez avec les autres livreurs dans le forum.
 
 Urgence (accident, agression) : bouton Assistance → « Urgence », ou appelez le support.
+
+
+## Mon score qualité
+
+Votre score (sur 100) est visible dans **Accueil → Mon score qualité**. Il compte dans le choix du livreur à qui une mission est proposée (jusqu'à 40 points du classement, après la zone et le nombre de missions en cours).
+
+| Critère | Points | Comment progresser |
+|---|---|---|
+| Formation | 25 | Valider les modules : Sécurité routière 7, Procédures 6, Relation client 5, Argent 4, Droit 3. Une note de 5/5 rapporte tous les points. |
+| Fiabilité | 20 | Livrer du premier coup ; appeler le client avant de partir. |
+| Avis clients | 20 | Être poli, se présenter, prévenir en cas de retard. Le client note de 1 à 5 étoiles. |
+| Ponctualité | 10 | Livrer avant la fin du créneau choisi par le client. |
+| Réactivité | 10 | Accepter ou refuser vite ; passer « hors service » quand on n'est pas disponible. |
+| Rigueur financière | 10 | Déclarer avec la référence et reverser dans les 24 heures. |
+| Expérience | 5 | 1 point par tranche de 10 livraisons réussies. |
+
+Niveaux : Bronze (moins de 50), Argent (50), Or (70), Platine (85). Un nouveau livreur démarre à 70 % sur les critères sans historique.

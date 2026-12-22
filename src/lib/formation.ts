@@ -161,3 +161,12 @@ export const MODULES: Module[] = [
     ],
   },
 ];
+
+/** Points de score qualité rapportés par chaque module (même barème que la table training_modules). */
+export const MODULE_POINTS: Record<string, number> = {
+  "securite-routiere": 7,
+  procedures: 6,
+  "relation-client": 5,
+  argent: 4,
+  "bases-du-droit": 3,
+};

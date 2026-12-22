@@ -21,6 +21,7 @@ Technique : Next.js 16 (React, TypeScript, Tailwind) + Supabase (PostgreSQL, aut
    - `supabase/migrations/0002_forum_formation.sql`
    - `supabase/migrations/0003_droits_api.sql`
    - `supabase/migrations/0004_affectation_auto.sql` (affectation semi-automatique ou automatique)
+   - `supabase/migrations/0005_score_livreur.sql` (score qualité des livreurs et avis des clients)
 3. Dans **Authentication → Sign In / Providers → Email** : désactiver **Confirm email** (les comptes utilisent le numéro de téléphone, aucun e-mail n'est envoyé).
 4. Dans **Project Settings → API** : copier l'**URL du projet** et la clé **anon public**.
 

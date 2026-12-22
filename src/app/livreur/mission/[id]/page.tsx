@@ -118,10 +118,12 @@ export default function Mission() {
           <div className="grid grid-cols-2 gap-2">
             <Button variant="danger" onClick={() => setMode("refuse")}>Refuser</Button>
             <Button busy={busy} onClick={() => run("livreur_respond", { p_order: o.id, p_accept: true, p_reason: "" }, "Mission acceptée. Rendez-vous au point de collecte.")}>Accepter</Button>
+            <p className="col-span-2 text-xs text-brand">⭐ Score : répondre vite compte pour votre réactivité. Un refus ou une absence de réponse la fait baisser.</p>
           </div>
         )}
         {o.status === "affectee" && mode === "refuse" && (
           <Card className="space-y-3">
+            <p className="text-xs text-amber-800">⭐ Ce refus comptera dans votre réactivité. Si vous n&apos;êtes pas disponible, passez plutôt « hors service » depuis l&apos;accueil.</p>
             <Field label="Motif du refus"><Input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Trop loin, panne…" /></Field>
             <div className="grid grid-cols-2 gap-2">
               <Button variant="secondary" onClick={() => setMode("")}>Annuler</Button>
@@ -143,6 +145,7 @@ export default function Mission() {
           <Card className="space-y-3">
             <p className="font-semibold">Remettre le colis</p>
             <p className="text-sm text-neutral-600">Demandez au client son code de réception à 4 chiffres. Sans code, ne remettez pas le colis.</p>
+            {o.slot && <p className="text-xs text-brand">⭐ Score : livrez avant la fin du créneau ({o.slot}) pour votre ponctualité. Présentez-vous et soyez courtois : le client vous notera juste après.</p>}
             <Input inputMode="numeric" maxLength={4} value={code} onChange={(e) => setCode(e.target.value)} placeholder="Code du client" className="text-center text-2xl tracking-[0.5em]" />
             <Button className="w-full" busy={busy} onClick={() => run("livreur_deliver", { p_order: o.id, p_code: code }, "Livraison confirmée. Merci !")}>Confirmer la remise</Button>
             <Button variant="danger" className="w-full" onClick={() => setMode("fail")}>Signaler un problème de livraison</Button>
@@ -150,6 +153,7 @@ export default function Mission() {
         )}
         {o.status === "collectee" && mode === "fail" && (
           <Card className="space-y-3">
+            <p className="text-xs text-amber-800">⭐ Un échec compte dans votre fiabilité. Avant de le déclarer, appelez le client et, si besoin, le support : une solution existe souvent.</p>
             <Field label="Que se passe-t-il ?">
               <Select value={reason} onChange={(e) => setReason(e.target.value)}>{FAIL_REASONS.map((r) => <option key={r}>{r}</option>)}</Select>
             </Field>
@@ -183,6 +187,7 @@ export default function Mission() {
         {mustDeclare && (
           <Card className="space-y-3">
             <p className="font-semibold">Déclarer l&apos;encaissement</p>
+            <p className="text-xs text-brand">⭐ Score : déclarez maintenant avec la référence, puis reversez dans les 24 heures pour votre rigueur financière.</p>
             <div className="grid grid-cols-2 gap-2">
               <Field label="Moyen">
                 <Select value={pay.method} onChange={(e) => setPay({ ...pay, method: e.target.value })}>
