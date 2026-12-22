@@ -3,7 +3,8 @@ import { supabase } from "./supabase";
 
 export type LivreurRow = {
   id: string; badge_code: string; status: string; zone: string; available: boolean; vehicle_type: string; capacity: number;
-  photo_path: string | null; id_doc_path: string | null; decision_note: string; plate: string; emergency_contact: string; created_at: string; verified_at: string | null;
+  photo_path: string | null; id_doc_path: string | null; id_back_path: string | null; license_path: string | null;
+  commune: string; quartier: string; home_status: import("./labels").HomeStatus; decision_note: string; plate: string; emergency_contact: string; created_at: string; verified_at: string | null;
   profiles: { full_name: string; phone: string } | null;
 };
 

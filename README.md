@@ -22,6 +22,9 @@ Technique : Next.js 16 (React, TypeScript, Tailwind) + Supabase (PostgreSQL, aut
    - `supabase/migrations/0003_droits_api.sql`
    - `supabase/migrations/0004_affectation_auto.sql` (affectation semi-automatique ou automatique)
    - `supabase/migrations/0005_score_livreur.sql` (score qualité des livreurs et avis des clients)
+   - `supabase/migrations/0006_domicile_pieces.sql` (domicile vérifié, CNI recto/verso, permis, notifications)
+   - `supabase/migrations/0007_communaute.sql` (communauté des livreurs, messages privés, modération)
+   - Base déjà installée avec 0001 à 0003 : exécuter seulement `supabase/mise_a_jour_0004_0007.sql`, qui regroupe les quatre dernières (sans risque si une partie a déjà été exécutée).
 3. Dans **Authentication → Sign In / Providers → Email** : désactiver **Confirm email** (les comptes utilisent le numéro de téléphone, aucun e-mail n'est envoyé).
 4. Dans **Project Settings → API** : copier l'**URL du projet** et la clé **anon public**.
 
@@ -30,6 +33,7 @@ Technique : Next.js 16 (React, TypeScript, Tailwind) + Supabase (PostgreSQL, aut
 2. Ajouter les variables d'environnement :
    - `NEXT_PUBLIC_SUPABASE_URL` = URL du projet Supabase
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY` = clé anon public
+   - Notifications : `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `PUSH_CRON_SECRET`. Une tâche planifiée Supabase (pg_cron + pg_net) appelle `/api/push/run` chaque minute avec l'en-tête `x-cron-key`. Le même secret est enregistré dans `app_secrets` (clé `push_cron`).
 3. Déployer. Dans Supabase, **Authentication → URL Configuration**, mettre l'adresse Vercel comme **Site URL**.
 
 ### 3. Premier administrateur
@@ -50,7 +54,7 @@ npm install
 cp .env.example .env.local   # puis renseigner les deux variables
 npm run dev
 ```
-Tests de la base (PostgreSQL 16 local) : `supabase/tests/mock_supabase.sql` puis les migrations puis `supabase/tests/scenario.sql` (parcours complet : inscription, validation, commande, confirmation client, affectation, collecte, remise, encaissement, reversement, clôture, forum, formation).
+Tests de la base (PostgreSQL 16 local) : `supabase/tests/mock_supabase.sql` puis les migrations puis, dans l'ordre, `scenario.sql`, `dispatch.sql`, `score.sql`, `domicile.sql` et `communaute.sql` dans `supabase/tests/` (parcours complet : inscription, validation, commande, confirmation client, affectation, collecte, remise, encaissement, reversement, clôture, forum, formation).
 
 ## Choix du pilote (volontairement simples)
 - Connexion par numéro + mot de passe (pas de SMS). Mot de passe oublié : l'équipe le réinitialise dans Supabase (**Authentication → Users**).

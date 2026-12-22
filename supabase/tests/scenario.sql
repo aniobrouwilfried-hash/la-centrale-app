@@ -18,7 +18,7 @@ do $$ begin perform vendeur_create_order('Ama','0101','Riviera Palmeraie','pharm
 -- admin valide le vendeur et le livreur
 set request.jwt.uid = '00000000-0000-0000-0000-00000000000a';
 select staff_validate_vendeur('00000000-0000-0000-0000-00000000000c', true);
-select staff_verify_livreur('00000000-0000-0000-0000-00000000000b', 'verifie', 'CNI ok');
+select staff_verify_livreur('00000000-0000-0000-0000-00000000000b', 'verifie', 'Test : dossier papier vérifié', true);
 
 -- vendeur crée la commande
 set request.jwt.uid = '00000000-0000-0000-0000-00000000000c';

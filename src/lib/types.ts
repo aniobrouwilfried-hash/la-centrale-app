@@ -13,6 +13,7 @@ export type Order = {
 export type Livreur = {
   id: string; badge_code: string; status: LivreurStatus; vehicle_type: string; plate: string; zone: string;
   categories: string[]; emergency_contact: string; photo_path: string | null; id_doc_path: string | null;
+  id_back_path: string | null; license_path: string | null; commune: string; quartier: string; home_status: import("./labels").HomeStatus;
   decision_note: string; verified_at: string | null; available: boolean; capacity: number; created_at: string;
 };
 

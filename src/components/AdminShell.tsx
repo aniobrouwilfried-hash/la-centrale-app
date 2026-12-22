@@ -13,7 +13,7 @@ const NAV: { href: string; label: string; roles?: Role[] }[] = [
   { href: "/admin/vendeurs", label: "Commerçants" },
   { href: "/admin/tickets", label: "Support" },
   { href: "/admin/finance", label: "Finance" },
-  { href: "/admin/forum", label: "Forum" },
+  { href: "/admin/forum", label: "Communauté" },
   { href: "/admin/utilisateurs", label: "Utilisateurs", roles: ["admin"] },
   { href: "/admin/reglages", label: "Réglages", roles: ["admin"] },
   { href: "/admin/journal", label: "Journal", roles: ["admin"] },

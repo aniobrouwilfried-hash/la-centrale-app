@@ -5,8 +5,8 @@ insert into auth.users (id, raw_user_meta_data) values
  ('00000000-0000-0000-0000-0000000000e2', '{"role":"livreur","full_name":"Livreur Plateau","phone":"0700000012","zone":"Plateau"}');
 
 set role authenticated; set request.jwt.uid = '00000000-0000-0000-0000-00000000000a';
-select staff_verify_livreur('00000000-0000-0000-0000-0000000000e1', 'verifie', 'ok');
-select staff_verify_livreur('00000000-0000-0000-0000-0000000000e2', 'verifie', 'ok');
+select staff_verify_livreur('00000000-0000-0000-0000-0000000000e1', 'verifie', 'Test : dossier papier vérifié', true);
+select staff_verify_livreur('00000000-0000-0000-0000-0000000000e2', 'verifie', 'Test : dossier papier vérifié', true);
 set request.jwt.uid = '00000000-0000-0000-0000-0000000000e1'; select livreur_set_available(true);
 set request.jwt.uid = '00000000-0000-0000-0000-0000000000e2'; select livreur_set_available(true);
 

@@ -95,3 +95,21 @@ export const DISPATCH_MODES: Record<string, { label: string; hint: string }> = {
   semi: { label: "Semi-automatique", hint: "L'algorithme propose les meilleurs livreurs, l'agent valide d'un clic." },
   auto: { label: "Automatique", hint: "La mission part seule au meilleur livreur dès la confirmation du client, puis au suivant en cas de refus ou sans réponse." },
 };
+
+export const COMMUNES = ["Abobo", "Adjamé", "Anyama", "Attécoubé", "Bingerville", "Cocody", "Koumassi", "Marcory", "Plateau", "Port-Bouët", "Songon", "Treichville", "Yopougon"];
+
+export type HomeStatus = "a_declarer" | "en_cours" | "valide" | "a_revoir";
+export const HOME_STATUS: Record<HomeStatus, { label: string; tone: Tone }> = {
+  a_declarer: { label: "Domicile à déclarer", tone: "warn" },
+  en_cours: { label: "Domicile en vérification", tone: "info" },
+  valide: { label: "Domicile vérifié", tone: "good" },
+  a_revoir: { label: "Domicile à revoir", tone: "bad" },
+};
+export const HOME_CHECK_STATUS: Record<string, { label: string; tone: Tone }> = {
+  prevu: { label: "Prévu", tone: "neutral" },
+  envoye: { label: "Ouvert", tone: "info" },
+  reussi: { label: "Réussi", tone: "good" },
+  hors_zone: { label: "Hors zone", tone: "bad" },
+  manque: { label: "Manqué", tone: "warn" },
+  annule: { label: "Annulé", tone: "neutral" },
+};

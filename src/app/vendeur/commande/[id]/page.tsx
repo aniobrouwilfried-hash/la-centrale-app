@@ -16,7 +16,7 @@ function Detail() {
   const { profile } = useProfile(["vendeur"]);
   const [o, setO] = useState<Order | null>(null);
   const [secrets, setSecrets] = useState<{ pickup_code: string; client_token: string } | null>(null);
-  const [livreur, setLivreur] = useState<(Livreur & { full_name?: string; phone?: string }) | null>(null);
+  const [livreur, setLivreur] = useState<(Pick<Livreur, "id" | "badge_code" | "photo_path" | "status" | "zone" | "vehicle_type" | "plate"> & { full_name?: string; phone?: string }) | null>(null);
   const [events, setEvents] = useState<OrderEvent[]>([]);
   const [payments, setPayments] = useState<Payment[]>([]);
   const [cancelReason, setCancelReason] = useState("");
@@ -41,7 +41,7 @@ function Detail() {
     setPayments((p as Payment[]) ?? []);
     if (order.livreur_id) {
       const [{ data: l }, { data: lp }] = await Promise.all([
-        sb.from("livreurs").select("*").eq("id", order.livreur_id).single(),
+        sb.rpc("vendeur_order_livreur", { p_order: id }).maybeSingle(),
         sb.from("profiles").select("full_name, phone").eq("id", order.livreur_id).single(),
       ]);
       setLivreur(l ? { ...(l as Livreur), ...(lp ?? {}) } : null);

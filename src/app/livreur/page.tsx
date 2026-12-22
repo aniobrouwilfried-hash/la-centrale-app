@@ -2,9 +2,10 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Alert, Button, Card, Empty, Loading, Page, Pill, TopBar, LinkButton } from "@/components/ui";
-import { LivreurDocs } from "@/components/LivreurDocs";
+import { LivreurDocs, docsComplete, docsOf } from "@/components/LivreurDocs";
+import { HomeCheckBanner, PushCard } from "@/components/HomeCheck";
 import { OrderStatusPill } from "@/components/OrderStatusPill";
-import { LIVREUR_STATUS, fcfa } from "@/lib/labels";
+import { HOME_STATUS, LIVREUR_STATUS, fcfa } from "@/lib/labels";
 import { errMsg, supabase } from "@/lib/supabase";
 import { usePolling, useProfile } from "@/lib/session";
 import type { Livreur, Order } from "@/lib/types";
@@ -62,16 +63,29 @@ export default function LivreurHome() {
           <Pill tone={st.tone}>{st.label}</Pill>
         </Card>
 
+        <HomeCheckBanner onAnswered={load} compact />
+        <PushCard />
+
         {me.status !== "verifie" && (
           <Card className="space-y-3">
             {me.status === "en_attente" && <p>Votre dossier est en cours de vérification par LA CENTRALE. Vous recevrez des missions dès sa validation.</p>}
             {me.status === "complement" && <Alert tone="info">Complément demandé : {me.decision_note || "contactez votre coordinateur."}</Alert>}
             {(me.status === "suspendu" || me.status === "refuse") && <Alert>{me.decision_note || "Contactez LA CENTRALE pour en savoir plus."}</Alert>}
-            {(me.status === "en_attente" || me.status === "complement") && (!me.photo_path || !me.id_doc_path || me.status === "complement") && (
+            {(me.status === "en_attente" || me.status === "complement") && (
+              <div className="space-y-1 text-sm">
+                <p className="font-semibold">Votre dossier</p>
+                <p>{docsComplete(docsOf(me)) ? "✅" : "⬜"} Documents : photo, CNI recto et verso{["moto", "voiture", "tricycle"].includes(me.vehicle_type) ? ", permis" : ""}</p>
+                <p>{me.home_status === "valide" ? "✅" : "⬜"} Domicile : <Link href="/livreur/domicile" className="underline">{(HOME_STATUS[me.home_status] ?? HOME_STATUS.a_declarer).label}</Link></p>
+              </div>
+            )}
+            {(me.status === "en_attente" || me.status === "complement") && (!docsComplete(docsOf(me)) || me.status === "complement") && (
               <>
                 <p className="font-semibold">Documents à envoyer</p>
-                <LivreurDocs userId={me.id} hasPhoto={!!me.photo_path} hasIdDoc={!!me.id_doc_path} onDone={load} />
+                <LivreurDocs userId={me.id} have={docsOf(me)} force={me.status === "complement"} onDone={load} />
               </>
+            )}
+            {(me.status === "en_attente" || me.status === "complement") && me.home_status === "a_declarer" && (
+              <LinkButton href="/livreur/domicile" variant="accent" className="w-full">Déclarer mon domicile</LinkButton>
             )}
           </Card>
         )}
@@ -137,9 +151,10 @@ export default function LivreurHome() {
           <LinkButton href="/livreur/gains" variant="secondary" className="text-sm">Mes gains</LinkButton>
           <LinkButton href="/livreur/formation" variant="secondary" className="text-sm">Formation</LinkButton>
           {me.status === "verifie"
-            ? <LinkButton href="/livreur/forum" variant="secondary" className="text-sm">Forum</LinkButton>
-            : <span className="flex min-h-12 items-center justify-center rounded-xl bg-neutral-100 px-2 text-center text-xs text-neutral-500">Forum après vérification</span>}
-          <LinkButton href="/assistance" variant="secondary" className="col-span-2 text-sm">Assistance</LinkButton>
+            ? <LinkButton href="/livreur/communaute" variant="accent" className="text-sm">Communauté</LinkButton>
+            : <span className="flex min-h-12 items-center justify-center rounded-xl bg-neutral-100 px-2 text-center text-xs text-neutral-500">Communauté après vérification</span>}
+          <LinkButton href="/livreur/domicile" variant="secondary" className="text-sm">Mon domicile</LinkButton>
+          <LinkButton href="/assistance" variant="secondary" className="text-sm">Assistance</LinkButton>
         </div>
       </Page>
     </>
