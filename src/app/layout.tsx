@@ -6,10 +6,11 @@ export const metadata: Metadata = {
   title: "LA CENTRALE — Pilote",
   description: "Réseau professionnel de livreurs indépendants — pilote Abidjan",
   applicationName: "LA CENTRALE",
+  appleWebApp: { capable: true, title: "La Centrale", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b5d3b",
+  themeColor: "#0B4F3C",
   width: "device-width",
   initialScale: 1,
 };

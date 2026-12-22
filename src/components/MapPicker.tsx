@@ -24,7 +24,7 @@ export default function MapPicker({ lat, lng, onPick }: { lat: number | null; ln
       <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
       <ClickHandler onPick={onPick} />
       <Recenter pos={pos} />
-      {pos && <CircleMarker center={pos} radius={12} pathOptions={{ color: "#f28c28", fillColor: "#f28c28", fillOpacity: 0.6, weight: 3 }} />}
+      {pos && <CircleMarker center={pos} radius={12} pathOptions={{ color: "#F2780C", fillColor: "#F2780C", fillOpacity: 0.6, weight: 3 }} />}
     </MapContainer>
   );
 }

@@ -23,8 +23,8 @@ export default function Home() {
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-6 px-5 py-10">
       <div className="text-center">
-        <Logo />
-        <p className="mt-2 text-neutral-600">Le réseau professionnel des livreurs — pilote Abidjan</p>
+        <Logo hero />
+        <p className="mt-1 text-xs font-semibold uppercase tracking-widest text-neutral-500">Pilote Abidjan</p>
       </div>
 
       {connected ? (

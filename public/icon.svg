@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#0b5d3b"/><circle cx="256" cy="256" r="150" fill="none" stroke="#f28c28" stroke-width="36"/><text x="256" y="300" font-family="Arial, sans-serif" font-size="150" font-weight="700" text-anchor="middle" fill="#ffffff">LC</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#0B4F3C"/>
+  <path d="M44.5 19.5 A17.5 17.5 0 1 0 44.5 44.5" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="32" cy="32" r="6" fill="#F2780C"/>
+  <path d="M38 32 H52" stroke="#F2780C" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="52" cy="32" r="3.5" fill="#F2780C"/>
+</svg>

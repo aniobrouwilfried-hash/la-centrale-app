@@ -29,7 +29,7 @@ function LoginForm() {
 
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-6 px-5 py-10">
-      <div className="text-center"><Link href="/"><Logo /></Link></div>
+      <div className="text-center"><Link href="/"><Logo hero /></Link></div>
       <Card>
         <form onSubmit={submit} className="space-y-4">
           <h1 className="text-xl font-bold">Connexion</h1>

@@ -82,10 +82,40 @@ export function Empty({ children }: { children: ReactNode }) {
   return <div className="rounded-2xl border border-dashed border-neutral-300 p-6 text-center text-sm text-neutral-500">{children}</div>;
 }
 
-export function Logo({ small }: { small?: boolean }) {
+/** Symbole La Centrale (charte graphique v1) : un C ouvert autour d'un point central, la route orange qui en sort. */
+export function LogoMark({ size = 40, className = "" }: { size?: number; className?: string }) {
   return (
-    <span className={`font-extrabold tracking-tight text-brand ${small ? "text-lg" : "text-2xl"}`}>
-      LA <span className="text-accent">CENTRALE</span>
+    <svg width={size} height={size} viewBox="0 0 64 64" className={className} aria-hidden="true">
+      <rect width="64" height="64" rx="16" fill="#0B4F3C" />
+      <path d="M44.5 19.5 A17.5 17.5 0 1 0 44.5 44.5" fill="none" stroke="#FFFFFF" strokeWidth="7" strokeLinecap="round" />
+      <circle cx="32" cy="32" r="6" fill="#F2780C" />
+      <path d="M38 32 H52" stroke="#F2780C" strokeWidth="4" strokeLinecap="round" />
+      <circle cx="52" cy="32" r="3.5" fill="#F2780C" />
+    </svg>
+  );
+}
+
+/** Logo complet. small : barre du haut ; par défaut : en-tête de page ; hero : accueil et connexion, avec la signature. */
+export function Logo({ small, hero }: { small?: boolean; hero?: boolean }) {
+  if (small) {
+    return (
+      <span className="inline-flex items-center gap-2" aria-label="La Centrale">
+        <LogoMark size={28} />
+        <span className="text-lg font-extrabold tracking-tight text-brand"><span className="text-accent">LA </span>CENTRALE</span>
+      </span>
+    );
+  }
+  const mark = hero ? 88 : 56;
+  return (
+    <span className="inline-flex flex-col items-center gap-2" aria-label="La Centrale, le réseau pro de la livraison">
+      <span className="inline-flex items-center gap-3">
+        <LogoMark size={mark} />
+        <span className="flex flex-col items-start leading-none">
+          <span className={`font-bold tracking-[0.32em] text-accent ${hero ? "text-base" : "text-xs"}`}>LA</span>
+          <span className={`font-extrabold tracking-tight text-brand ${hero ? "text-5xl" : "text-3xl"}`}>CENTRALE</span>
+        </span>
+      </span>
+      {hero && <span className="text-sm font-medium text-neutral-600">Le réseau pro de la livraison</span>}
     </span>
   );
 }

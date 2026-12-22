@@ -12,7 +12,7 @@ export function BadgeCard({ code, name, photoUrl, status, zone, vehicle, verifie
   useEffect(() => {
     if (!showQr) return;
     const url = `${window.location.origin}/badge/${code}`;
-    QRCode.toDataURL(url, { margin: 1, width: 320, color: { dark: "#0b5d3b", light: "#ffffff" } }).then(setQr);
+    QRCode.toDataURL(url, { margin: 1, width: 320, color: { dark: "#0B4F3C", light: "#ffffff" } }).then(setQr);
   }, [code, showQr]);
   const st = LIVREUR_STATUS[status];
   const ok = status === "verifie";
