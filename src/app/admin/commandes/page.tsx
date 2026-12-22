@@ -25,6 +25,7 @@ export default function Commandes() {
   const [pick, setPick] = useState<Record<string, string>>({});
   const [error, setError] = useState("");
   const [busy, setBusy] = useState("");
+  const [info, setInfo] = useState("");
 
   const load = useCallback(async () => {
     let q = supabase().from("orders").select("*, vendeurs(business_name), livreurs(badge_code)").order("created_at", { ascending: false }).limit(300);
@@ -36,6 +37,27 @@ export default function Commandes() {
   }, [filter]);
   useEffect(() => { load(); }, [load]);
   usePolling(load, 20000);
+
+  async function assignBest(id: string) {
+    setBusy(id); setError(""); setInfo("");
+    const { data, error } = await supabase().rpc("staff_assign_best", { p_order: id });
+    setBusy("");
+    if (error) return setError(errMsg(error));
+    setInfo(`Mission proposée à ${data}.`); load();
+  }
+
+  async function assignAllBest() {
+    setBusy("all"); setError(""); setInfo("");
+    let n = 0; const fails: string[] = [];
+    for (const o of rows.filter((r) => r.status === "confirmee")) {
+      const { error } = await supabase().rpc("staff_assign_best", { p_order: o.id });
+      if (error) fails.push(o.ref); else n++;
+    }
+    setBusy("");
+    setInfo(`${n} commande${n > 1 ? "s" : ""} proposée${n > 1 ? "s" : ""} au meilleur livreur.`);
+    if (fails.length) setError(`Sans livreur disponible : ${fails.join(", ")}`);
+    load();
+  }
 
   async function assign(id: string) {
     if (!pick[id]) return;
@@ -50,7 +72,13 @@ export default function Commandes() {
     <AdminShell title="Commandes" actions={<Tabs value={filter} onChange={setFilter} options={FILTERS} />}>
       {() => (
         <>
-          <Alert>{error}</Alert>
+          <Alert>{error}</Alert><Alert tone="good">{info}</Alert>
+          {filter === "a_affecter" && rows.length > 0 && (
+            <div className="flex items-center gap-3">
+              <Button busy={busy === "all"} onClick={assignAllBest}>Affecter tout aux meilleurs livreurs</Button>
+              <span className="text-xs text-neutral-500">Chaque commande part au livreur le mieux classé (zone, charge, fiabilité, formation, équité).</span>
+            </div>
+          )}
           <Table head={["Commande", "Commerçant", "Destination", "Créneau", "À encaisser", "Statut", filter === "a_affecter" ? "Affecter à" : "Livreur"]}>
             {rows.map((o) => (
               <tr key={o.id}>
@@ -62,9 +90,10 @@ export default function Commandes() {
                 <Td><OrderStatusPill status={o.status} />{o.attempts > 0 && <div className="text-xs text-red-700">{o.attempts} échec(s)</div>}</Td>
                 <Td>
                   {o.status === "confirmee" ? (
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap gap-2">
+                      <Button variant="accent" className="min-h-0 py-2" busy={busy === o.id} onClick={() => assignBest(o.id)}>Meilleur livreur</Button>
                       <Select value={pick[o.id] ?? ""} onChange={(e) => setPick({ ...pick, [o.id]: e.target.value })} className="min-w-48 py-2">
-                        <option value="">Choisir…</option>
+                        <option value="">ou choisir…</option>
                         {rankFor(o.zone, livreurs).map((l) => (
                           <option key={l.id} value={l.id}>
                             {l.available ? "●" : "○"} {l.profiles?.full_name} · {l.zone} · {l.load} en cours

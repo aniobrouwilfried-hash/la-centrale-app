@@ -6,7 +6,9 @@
 - Tableau de bord : livreurs en service, dossiers et tickets en attente.
 
 **En continu (dispatch)**
-- Commandes → « À affecter » : choisir un livreur (● en service, même zone, moins chargé en premier).
+- Commandes → « À affecter » : le bouton **Meilleur livreur** propose la mission au livreur le mieux classé ; « Affecter tout aux meilleurs livreurs » le fait pour toute la liste. On peut toujours choisir un autre livreur dans la liste.
+- Classement : zone de livraison, zone de collecte, missions en cours, fiabilité sur 30 jours, modules de formation validés, temps depuis la dernière mission. Seuls les livreurs vérifiés, en service et sous leur capacité sont proposés.
+- Réglages → **Mode d'affectation** : *Manuel*, *Semi-automatique* (par défaut : l'agent valide la proposition) ou *Automatique* (la mission part seule dès la confirmation du client). Sans réponse du livreur dans le délai réglé (5 min par défaut), ou en cas de refus, la mission passe au suivant. Une commande sans livreur disponible reste dans « À affecter » avec la mention « Aucun livreur disponible ».
 - « Attente client » : relancer par WhatsApp depuis la fiche commande.
 - « Échecs » : appeler le client, puis Replanifier ou faire organiser le retour.
 

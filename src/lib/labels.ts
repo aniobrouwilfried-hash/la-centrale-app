@@ -56,6 +56,8 @@ export const EVENT_LABELS: Record<string, string> = {
   affectee: "Proposée au livreur",
   acceptee: "Acceptée par le livreur",
   refusee: "Refusée par le livreur",
+  proposition_expiree: "Proposition expirée (pas de réponse)",
+  aucun_livreur: "Aucun livreur disponible",
   collectee: "Colis collecté",
   nouvelle_presentation: "Nouvelle présentation",
   livree: "Livrée",
@@ -86,3 +88,9 @@ export function dateTime(s: string | null | undefined): string {
 }
 
 export const SLOTS = ["8h – 10h", "10h – 12h", "12h – 14h", "14h – 16h", "16h – 18h", "18h – 20h"];
+
+export const DISPATCH_MODES: Record<string, { label: string; hint: string }> = {
+  manuel: { label: "Manuel", hint: "L'agent choisit le livreur dans la liste." },
+  semi: { label: "Semi-automatique", hint: "L'algorithme propose les meilleurs livreurs, l'agent valide d'un clic." },
+  auto: { label: "Automatique", hint: "La mission part seule au meilleur livreur dès la confirmation du client, puis au suivant en cas de refus ou sans réponse." },
+};

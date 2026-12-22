@@ -11,6 +11,7 @@ import { telLink, whatsappLink } from "@/lib/phone";
 import { loadDispatchable, rankFor, type LivreurRow } from "@/lib/admin";
 import type { Order, Payment } from "@/lib/types";
 
+type Suggestion = { livreur_id: string; badge_code: string; full_name: string; zone: string; load: number; score: number; reasons: string };
 type Full = Order & {
   vendeurs: { business_name: string; pickup_address: string; pickup_landmark: string } | null;
   livreurs: { badge_code: string } | null;
@@ -25,6 +26,7 @@ export default function CommandeAdmin() {
   const [payments, setPayments] = useState<Payment[]>([]);
   const [livreurs, setLivreurs] = useState<(LivreurRow & { load: number })[]>([]);
   const [pick, setPick] = useState("");
+  const [sugg, setSugg] = useState<Suggestion[]>([]);
   const [note, setNote] = useState("");
   const [forced, setForced] = useState<OrderStatus>("annulee");
   const [error, setError] = useState("");
@@ -44,6 +46,10 @@ export default function CommandeAdmin() {
       sb.from("profiles").select("phone").eq("id", order.vendeur_id).single(),
       loadDispatchable(),
     ]);
+    if (order.status === "confirmee" || order.status === "affectee") {
+      const { data: sg } = await sb.rpc("dispatch_suggestions", { p_order: id });
+      setSugg((sg as Suggestion[]) ?? []);
+    } else setSugg([]);
     setSecrets(((s as { pickup_code: string; client_token: string }[]) ?? [])[0] ?? null);
     setEvents((ev as OrderEvent[]) ?? []);
     setPayments((p as Payment[]) ?? []);
@@ -91,7 +97,22 @@ export default function CommandeAdmin() {
 
             {["confirmee", "affectee", "acceptee"].includes(o.status) && (
               <Card className="space-y-3">
-                <p className="font-semibold">{o.livreur_id ? "Réaffecter" : "Affecter"}</p>
+                {o.status === "confirmee" && (
+                  <div className="space-y-2">
+                    <p className="font-semibold">Livreurs proposés</p>
+                    {sugg.length === 0 ? <p className="text-sm text-neutral-500">Aucun livreur vérifié, en service et disponible pour le moment.</p> : sugg.map((g, i) => (
+                      <div key={g.livreur_id} className="flex items-center justify-between gap-3 rounded-lg border border-black/5 p-2">
+                        <div className="text-sm">
+                          <p className="font-medium">{i === 0 ? "★ " : ""}{g.full_name} · {g.badge_code} <span className="text-neutral-500">· score {g.score}</span></p>
+                          <p className="text-xs text-neutral-500">{g.reasons}</p>
+                        </div>
+                        <Button variant={i === 0 ? "primary" : "secondary"} className="min-h-0 py-1.5 text-sm" busy={busy}
+                          onClick={() => run("staff_assign", { p_order: o.id, p_livreur: g.livreur_id }, `Mission proposée à ${g.badge_code}.`)}>Affecter</Button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                <p className="font-semibold">{o.livreur_id ? "Réaffecter" : "Choisir un autre livreur"}</p>
                 <Select value={pick} onChange={(e) => setPick(e.target.value)}>
                   <option value="">Choisir un livreur…</option>
                   {rankFor(o.zone, livreurs).map((l) => <option key={l.id} value={l.id}>{l.available ? "●" : "○"} {l.profiles?.full_name} · {l.badge_code} · {l.zone} · {l.load} en cours</option>)}

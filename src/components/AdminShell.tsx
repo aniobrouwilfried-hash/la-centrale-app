@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
+import { supabase } from "@/lib/supabase";
 import { Loading, Logo } from "@/components/ui";
 import { STAFF_ROLES, useProfile, type Profile, type Role } from "@/lib/session";
 
@@ -21,6 +22,14 @@ const NAV: { href: string; label: string; roles?: Role[] }[] = [
 export function AdminShell({ title, children, actions }: { title: string; children: (p: Profile) => ReactNode; actions?: ReactNode }) {
   const { profile, signOut } = useProfile(STAFF_ROLES);
   const path = usePathname();
+  // Tâche de fond de l'affectation (délais de réponse, mode automatique) tant qu'un écran d'équipe est ouvert.
+  useEffect(() => {
+    if (!profile) return;
+    const tick = () => { supabase().rpc("dispatch_tick").then(() => {}); };
+    tick();
+    const id = setInterval(tick, 30000);
+    return () => clearInterval(id);
+  }, [profile]);
   if (!profile) return <Loading />;
   return (
     <div className="flex min-h-screen flex-col md:flex-row">

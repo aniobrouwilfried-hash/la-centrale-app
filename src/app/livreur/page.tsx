@@ -20,6 +20,7 @@ export default function LivreurHome() {
   const load = useCallback(async () => {
     if (!profile) return;
     const sb = supabase();
+    await sb.rpc("dispatch_tick");
     const [{ data: l }, { data: o }, { count }] = await Promise.all([
       sb.from("livreurs").select("*").eq("id", profile.id).single(),
       sb.from("orders").select("*").eq("livreur_id", profile.id).in("status", ["affectee", "acceptee", "collectee", "echec"]).order("assigned_at"),

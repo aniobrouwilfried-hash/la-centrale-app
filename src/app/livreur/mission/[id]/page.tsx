@@ -23,6 +23,7 @@ export default function Mission() {
   const [pay, setPay] = useState({ method: "especes", amount: "", reference: "" });
   const [remitRef, setRemitRef] = useState<Record<string, string>>({});
   const [mode, setMode] = useState<"" | "fail" | "refuse" | "retour">("");
+  const [timeout, setTimeoutMin] = useState(0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [ok, setOk] = useState("");
@@ -33,12 +34,14 @@ export default function Mission() {
     const order = data as Order | null;
     setO(order);
     if (!order) return;
-    const [{ data: v }, { data: p }, { data: ev }, { data: pays }] = await Promise.all([
+    const [{ data: v }, { data: p }, { data: ev }, { data: pays }, { data: st }] = await Promise.all([
       sb.from("vendeurs").select("*").eq("id", order.vendeur_id).single(),
       sb.from("profiles").select("phone").eq("id", order.vendeur_id).single(),
       sb.from("order_events").select("*").eq("order_id", id).order("id"),
       sb.from("payments").select("*").eq("order_id", id).order("declared_at"),
+      sb.from("settings").select("dispatch_mode, offer_timeout_min").single(),
     ]);
+    setTimeoutMin(st && st.dispatch_mode !== "manuel" ? st.offer_timeout_min : 0);
     setVendeur(v ? { ...(v as Vendeur), phone: p?.phone } : null);
     setEvents((ev as OrderEvent[]) ?? []);
     setPayments((pays as Payment[]) ?? []);
@@ -106,6 +109,11 @@ export default function Mission() {
         </Card>
 
         {/* Actions selon l'état */}
+        {o.status === "affectee" && mode !== "refuse" && timeout > 0 && o.assigned_at && (
+          <p className="text-sm text-amber-800">
+            Répondez avant {new Date(new Date(o.assigned_at).getTime() + timeout * 60000).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Abidjan" })} : sans réponse, la mission sera proposée à un autre livreur.
+          </p>
+        )}
         {o.status === "affectee" && mode !== "refuse" && (
           <div className="grid grid-cols-2 gap-2">
             <Button variant="danger" onClick={() => setMode("refuse")}>Refuser</Button>
