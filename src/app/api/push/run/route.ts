@@ -10,7 +10,12 @@ export async function POST(request: Request) {
   const priv = process.env.VAPID_PRIVATE_KEY;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/rest\/v1\/?$/, "").replace(/\/$/, "");
   const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!secret || !pub || !priv || !url || !anon) return Response.json({ error: "configuration incomplète" }, { status: 500 });
+  if (!secret || !pub || !priv || !url || !anon) {
+    // Noms seulement, jamais les valeurs : aide à repérer une variable oubliée dans Vercel.
+    const manquantes = Object.entries({ PUSH_CRON_SECRET: secret, NEXT_PUBLIC_VAPID_PUBLIC_KEY: pub, VAPID_PRIVATE_KEY: priv, NEXT_PUBLIC_SUPABASE_URL: url, NEXT_PUBLIC_SUPABASE_ANON_KEY: anon })
+      .filter(([, v]) => !v).map(([k]) => k);
+    return Response.json({ error: "configuration incomplète", manquantes }, { status: 500 });
+  }
   if (request.headers.get("x-cron-key") !== secret) return Response.json({ error: "non autorisé" }, { status: 401 });
 
   const rpc = (fn: string, body: object) =>
