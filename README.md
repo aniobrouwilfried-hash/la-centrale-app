@@ -24,7 +24,8 @@ Technique : Next.js 16 (React, TypeScript, Tailwind) + Supabase (PostgreSQL, aut
    - `supabase/migrations/0005_score_livreur.sql` (score qualité des livreurs et avis des clients)
    - `supabase/migrations/0006_domicile_pieces.sql` (domicile vérifié, CNI recto/verso, permis, notifications)
    - `supabase/migrations/0007_communaute.sql` (communauté des livreurs, messages privés, modération)
-   - Base déjà installée avec 0001 à 0003 : exécuter seulement `supabase/mise_a_jour_0004_0007.sql`, qui regroupe les quatre dernières (sans risque si une partie a déjà été exécutée).
+   - `supabase/migrations/0008_identite_centrale.sql` (l'équipe apparaît sous le nom LA CENTRALE, jamais celui d'un agent)
+   - Base déjà installée avec 0001 à 0003 : exécuter seulement `supabase/mise_a_jour_0004_0008.sql`, qui regroupe les cinq dernières (sans risque si une partie a déjà été exécutée).
 3. Dans **Authentication → Sign In / Providers → Email** : désactiver **Confirm email** (les comptes utilisent le numéro de téléphone, aucun e-mail n'est envoyé).
 4. Dans **Project Settings → API** : copier l'**URL du projet** et la clé **anon public**.
 

@@ -2,24 +2,26 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { avatarUrl, initials, type Member } from "@/lib/community";
+import { LogoMark } from "@/components/ui";
+import { avatarUrl, displayName, initials, type Member } from "@/lib/community";
 import { supabase } from "@/lib/supabase";
 
 export function Avatar({ m, size = 40 }: { m: Pick<Member, "name" | "photo" | "staff">; size?: number }) {
+  if (m.staff) return <LogoMark size={size} className="shrink-0 rounded-full" />;
   const url = avatarUrl(m);
   const style = { width: size, height: size, fontSize: size * 0.38 };
   return url
     // eslint-disable-next-line @next/next/no-img-element
     ? <img src={url} alt="" style={style} className="shrink-0 rounded-full object-cover ring-2 ring-white" />
-    : <span style={style} className={`flex shrink-0 items-center justify-center rounded-full font-bold text-white ring-2 ring-white ${m.staff ? "bg-accent" : "bg-brand"}`}>{initials(m.name)}</span>;
+    : <span style={style} className="flex shrink-0 items-center justify-center rounded-full bg-brand font-bold text-white ring-2 ring-white">{initials(m.name)}</span>;
 }
 
 export function MemberName({ m, link = true }: { m: Member; link?: boolean }) {
-  const name = <span className="font-semibold">{m.name}</span>;
+  const name = <span className="font-semibold">{displayName(m)}</span>;
   return (
     <span className="inline-flex flex-wrap items-center gap-1">
       {link && !m.staff ? <Link href={`/livreur/communaute/profil/${m.id}`} className="hover:underline">{name}</Link> : name}
-      {m.staff && <span className="rounded-full bg-accent px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">Équipe</span>}
+      {m.staff && <span className="rounded-full bg-accent px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">Officiel</span>}
     </span>
   );
 }

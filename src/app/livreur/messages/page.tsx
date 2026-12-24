@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Loading, Page, TopBar } from "@/components/ui";
 import { Avatar, CommunityNav } from "@/components/community/parts";
-import { timeAgo, type Member } from "@/lib/community";
+import { displayName, timeAgo, type Member } from "@/lib/community";
 import { supabase } from "@/lib/supabase";
 import { usePolling, useProfile } from "@/lib/session";
 
@@ -35,7 +35,7 @@ export default function Messages() {
                 <Avatar m={c} size={46} />
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center justify-between gap-2">
-                    <span className={`truncate ${c.unread ? "font-bold" : "font-semibold"}`}>{c.name}</span>
+                    <span className={`truncate ${c.unread ? "font-bold" : "font-semibold"}`}>{displayName(c)}</span>
                     <span className="shrink-0 text-xs text-neutral-500">{timeAgo(c.last_at)}</span>
                   </span>
                   <span className={`block truncate text-sm ${c.unread ? "font-semibold text-neutral-900" : "text-neutral-600"}`}>{c.last_mine ? "Vous : " : ""}{c.last || "📷 Photo"}</span>

@@ -70,7 +70,7 @@ export default function ForumAdmin() {
               <Select value={pin} onChange={(e) => setPin(e.target.value)} className="w-auto"><option value="oui">Épingler en haut du fil</option><option value="non">Sans épingler</option></Select>
               <Button disabled={!annonce.trim()} onClick={publish}>Publier</Button>
             </div>
-            <p className="text-xs text-neutral-500">Les livreurs qui ont activé les notifications la reçoivent sur leur téléphone.</p>
+            <p className="text-xs text-neutral-500">Les livreurs voient « LA CENTRALE » comme auteur, jamais votre nom. Seul le back-office sait quel agent a publié. Ceux qui ont activé les notifications la reçoivent sur leur téléphone.</p>
           </Card>
           <Alert>{error}</Alert><Alert tone="good">{ok}</Alert>
 

@@ -8,7 +8,9 @@ import { errMsg, supabase } from "@/lib/supabase";
 import { usePolling } from "@/lib/session";
 import type { Ticket } from "@/lib/types";
 
-type Row = Ticket & { orders: { ref: string } | null };
+type Row = Ticket & { orders: { ref: string } | null; opener: { full_name: string } | null };
+/** Back-office seulement : le nom de l'agent est précisé quand le ticket a été ouvert par l'équipe. */
+const openerName = (t: Row) => (t.opened_by_label === "LA CENTRALE" && t.opener ? `LA CENTRALE (${t.opener.full_name})` : t.opened_by_label);
 const PRIO_TONE = { P1: "bad", P2: "warn", P3: "info", P4: "neutral" } as const;
 
 export default function Tickets() {
@@ -19,7 +21,7 @@ export default function Tickets() {
   const [error, setError] = useState("");
 
   const load = useCallback(async () => {
-    let q = supabase().from("tickets").select("*, orders(ref)").order("priority").order("created_at").limit(300);
+    let q = supabase().from("tickets").select("*, orders(ref), opener:profiles!tickets_opened_by_fkey(full_name)").order("priority").order("created_at").limit(300);
     q = filter === "ouverts" ? q.neq("status", "resolu") : q.eq("status", "resolu");
     const { data } = await q;
     setRows((data as Row[]) ?? []);
@@ -44,7 +46,7 @@ export default function Tickets() {
               <tr key={t.id} onClick={() => { setSel(t); setForm({ status: t.status === "ouvert" ? "en_cours" : t.status, priority: t.priority, resolution: t.resolution }); }} className="cursor-pointer hover:bg-neutral-50">
                 <Td><Pill tone={PRIO_TONE[t.priority]}>{t.priority}</Pill></Td>
                 <Td>{dateTime(t.created_at)}</Td>
-                <Td>{t.opened_by_label}</Td>
+                <Td>{openerName(t)}</Td>
                 <Td>{t.order_id ? <Link className="text-brand underline" href={`/admin/commandes/${t.order_id}`} onClick={(e) => e.stopPropagation()}>{t.orders?.ref}</Link> : "—"}</Td>
                 <Td className="max-w-md">{t.description}</Td>
                 <Td>{t.status}</Td>
@@ -53,7 +55,7 @@ export default function Tickets() {
           </Table>
           {sel && (
             <Card className="space-y-3 self-start">
-              <p className="font-semibold">Ticket de {sel.opened_by_label}</p>
+              <p className="font-semibold">Ticket de {openerName(sel)}</p>
               <p className="text-sm">{sel.description}</p>
               <div className="grid grid-cols-2 gap-2">
                 <Field label="Statut"><Select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}><option value="ouvert">Ouvert</option><option value="en_cours">En cours</option><option value="resolu">Résolu</option></Select></Field>

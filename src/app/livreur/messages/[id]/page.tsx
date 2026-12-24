@@ -4,7 +4,7 @@ import { useParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Loading, TopBar } from "@/components/ui";
 import { Avatar } from "@/components/community/parts";
-import { uploadCommunityPhoto, useSignedPhotos, type Member } from "@/lib/community";
+import { displayName, uploadCommunityPhoto, useSignedPhotos, type Member } from "@/lib/community";
 import { errMsg, supabase } from "@/lib/supabase";
 import { usePolling, useProfile } from "@/lib/session";
 
@@ -53,9 +53,9 @@ export default function Conversation() {
   if (!profile || !t) return <><TopBar back="/livreur/messages" title="Message" />{error ? <p className="p-4 text-red-700">{error}</p> : <Loading />}</>;
   return (
     <div className="flex min-h-dvh flex-col">
-      <TopBar back="/livreur/messages" title={t.other.name} right={<Link href={`/livreur/communaute/profil/${t.other.id}`}><Avatar m={t.other} size={32} /></Link>} />
+      <TopBar back="/livreur/messages" title={displayName(t.other)} right={<Link href={`/livreur/communaute/profil/${t.other.id}`}><Avatar m={t.other} size={32} /></Link>} />
       <main className="mx-auto w-full max-w-2xl flex-1 space-y-2 px-4 py-4">
-        {t.messages.length === 0 && <p className="py-8 text-center text-sm text-neutral-500">Dites bonjour à {t.other.name.split(" ")[0]} 👋<br />Restez courtois : les messages peuvent être signalés.</p>}
+        {t.messages.length === 0 && <p className="py-8 text-center text-sm text-neutral-500">Dites bonjour à {(t.other.staff ? "LA CENTRALE" : t.other.name.split(" ")[0])} 👋<br />Restez courtois : les messages peuvent être signalés.</p>}
         {t.messages.map((m, i) => {
           const day = new Date(m.created_at).toDateString();
           const showDay = i === 0 || new Date(t.messages[i - 1].created_at).toDateString() !== day;

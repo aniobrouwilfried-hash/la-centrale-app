@@ -6,5 +6,5 @@ export type Post = {
 export function authorName(p: Post): string {
   const n = p.profiles?.full_name ?? "Membre";
   const staff = p.profiles && !["livreur", "vendeur"].includes(p.profiles.role);
-  return staff ? `${n} · équipe LA CENTRALE` : n;
+  return staff ? `LA CENTRALE (publié par ${n})` : n;
 }

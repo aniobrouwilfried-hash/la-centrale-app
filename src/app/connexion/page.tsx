@@ -20,11 +20,20 @@ function LoginForm() {
     setError("");
     if (!isValidPhone(phone)) return setError("Numéro invalide : 10 chiffres, par exemple 0701020304.");
     setBusy(true);
-    const sb = supabase();
-    const { data, error } = await sb.auth.signInWithPassword({ email: phoneToLogin(phone), password });
-    if (error || !data.user) { setBusy(false); return setError(errMsg(error)); }
-    const { data: p } = await sb.from("profiles").select("role").eq("id", data.user.id).single();
-    router.replace(homeFor((p?.role ?? "livreur") as Role));
+    try {
+      const sb = supabase();
+      const { data, error } = await sb.auth.signInWithPassword({ email: phoneToLogin(phone), password });
+      if (error || !data.user) return setError(errMsg(error));
+      const { data: p, error: e2 } = await sb.from("profiles").select("role").eq("id", data.user.id).single();
+      if (e2 || !p) return setError("Connexion interrompue. Vérifiez votre réseau et réessayez.");
+      setPassword("");
+      router.replace(homeFor(p.role as Role));
+    } catch {
+      setError("Connexion impossible. Vérifiez votre réseau et réessayez.");
+    } finally {
+      // Toujours libérer le bouton : cette page reste en mémoire et peut être réaffichée.
+      setBusy(false);
+    }
   }
 
   return (

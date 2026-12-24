@@ -41,7 +41,7 @@ export default function CommandeAdmin() {
     if (!order) return;
     const [{ data: s }, { data: ev }, { data: p }, { data: vp }, l] = await Promise.all([
       sb.rpc("vendeur_order_secrets", { p_order: id }),
-      sb.from("order_events").select("*").eq("order_id", id).order("id"),
+      sb.from("order_events").select("*, profiles(full_name)").eq("order_id", id).order("id"),
       sb.from("payments").select("*").eq("order_id", id).order("declared_at"),
       sb.from("profiles").select("phone").eq("id", order.vendeur_id).single(),
       loadDispatchable(),

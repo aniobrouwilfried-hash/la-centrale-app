@@ -26,6 +26,11 @@ export const REACTIONS: Record<Reaction, { emoji: string; label: string }> = {
   confirme: { emoji: "✅", label: "Je confirme" },
 };
 
+/** Nom affiché : l'équipe parle toujours au nom de LA CENTRALE, jamais au nom d'un agent. */
+export function displayName(m: Pick<Member, "name" | "staff">) {
+  return m.staff ? "LA CENTRALE" : m.name;
+}
+
 export function avatarUrl(m: Pick<Member, "photo">) {
   return publicPhotoUrl(m.photo);
 }

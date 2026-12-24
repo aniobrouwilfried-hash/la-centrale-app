@@ -46,9 +46,13 @@ export function useProfile(allowed?: Role[]) {
   useEffect(() => { load(); }, [load]);
 
   const signOut = useCallback(async () => {
-    await supabase().auth.signOut();
-    router.replace("/connexion");
-  }, [router]);
+    // « local » : ne déconnecte que cet appareil, pas les autres.
+    try { await supabase().auth.signOut({ scope: "local" }); } catch { /* hors ligne : la session locale est effacée ci-dessous */ }
+    for (const k of Object.keys(localStorage)) if (/^sb-.+-auth-token/.test(k)) localStorage.removeItem(k);
+    // Rechargement complet : Next.js garde en mémoire les pages déjà visitées (formulaire de connexion,
+    // données du compte précédent). On repart d'une page neuve.
+    window.location.replace("/connexion");
+  }, []);
 
   return { profile, loading, signOut, reload: load };
 }

@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Alert, Button, Loading, Page, TopBar } from "@/components/ui";
 import { Avatar, CommunityNav } from "@/components/community/parts";
 import { PostCard } from "@/components/community/PostCard";
-import type { CPost, Member } from "@/lib/community";
+import { displayName, type CPost, type Member } from "@/lib/community";
 import { errMsg, supabase } from "@/lib/supabase";
 import { useProfile } from "@/lib/session";
 
@@ -62,7 +62,7 @@ export default function Profil() {
           <div className="-mt-10 space-y-2 px-4 pb-4">
             <Avatar m={p} size={80} />
             <div>
-              <p className="text-xl font-bold">{p.name}</p>
+              <p className="text-xl font-bold">{displayName(p)}</p>
               <p className="text-sm text-neutral-600">{p.badge} · {p.zone}</p>
               <p className="mt-1 flex flex-wrap gap-2 text-xs">
                 {p.level && <span className="rounded-full bg-amber-100 px-2 py-0.5 font-semibold text-amber-900">{LEVEL[p.level] ?? p.level}</span>}
